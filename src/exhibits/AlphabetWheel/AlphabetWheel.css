@@ -1,0 +1,121 @@
+.name-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  max-width: 420px;
+  margin: 0 auto 10px;
+  padding: 8px 16px;
+  border-bottom: 2px solid var(--gold);
+}
+.name-display__value {
+  font-family: var(--serif);
+  font-size: clamp(24px, 6vw, 34px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.name-display__empty {
+  color: rgba(242, 233, 216, 0.25);
+  font-style: italic;
+  font-weight: 500;
+}
+.name-display__caret {
+  width: 2px;
+  height: 30px;
+  margin-left: 4px;
+  background: var(--gold-2);
+  animation: caret-blink 1s steps(2) infinite;
+}
+@keyframes caret-blink {
+  to {
+    opacity: 0;
+  }
+}
+.wheel-wrap {
+  width: 100%;
+  max-width: min(360px, 52vh);
+  margin: 0 auto;
+}
+.wheel {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.wheel__rim {
+  fill: #2a2118;
+  stroke: var(--gold);
+  stroke-width: 3;
+}
+.wheel__seg {
+  fill: #efe5cf;
+  stroke: #8a6d33;
+  stroke-width: 0.8;
+}
+.wheel__seg.is-odd {
+  fill: #d9c9a6;
+}
+.wheel__seg.is-special {
+  fill: #8b2d22;
+}
+.wheel__label {
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 17px;
+  fill: #2a2118;
+  pointer-events: none;
+}
+.wheel__label.is-small {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 700;
+  fill: #fff0e0;
+}
+.wheel__hub {
+  fill: #1b1714;
+  stroke: var(--gold);
+  stroke-width: 3;
+}
+.wheel__pointer {
+  fill: var(--gold-2);
+  stroke: #6b5428;
+  stroke-width: 2;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6));
+}
+.wheel__now {
+  margin-top: 6px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+}
+.wheel__now strong {
+  color: var(--gold-2);
+  font-family: var(--serif);
+  font-size: 18px;
+}
+.wheel-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+.wheel-controls .btn {
+  width: 100%;
+  max-width: 300px;
+}
+.wheel-controls__speed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.wheel-controls__pick {
+  color: var(--gold-2);
+  font-weight: 600;
+  animation: pop-in 0.3s both;
+}

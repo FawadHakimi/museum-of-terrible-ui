@@ -44,6 +44,28 @@ export const EXHIBITS = [
       'Each rule is perfectly reasonable on its own. Together they form a work of quiet cruelty. Your password will be stored in plain text, as tradition demands.',
     field: 'Password',
   },
+  {
+    id: 'birthday',
+    slug: 'birthday-slot-machine',
+    title: 'Birthday Slot Machine',
+    artist: 'Fortuna Datepicker',
+    year: '1931',
+    medium: 'Three reels, mild gambling',
+    note:
+      'Your birth was a matter of chance, and so is entering it. The reels have a slight mechanical delay. The house always wins.',
+    field: 'Date of birth',
+  },
+  {
+    id: 'name',
+    slug: 'name-by-alphabet-wheel',
+    title: 'Name by Alphabet Wheel',
+    artist: 'Professor Ro Tation',
+    year: '1962',
+    medium: 'SVG, centrifugal force',
+    note:
+      'Each letter you claim angers the wheel, and it spins faster in protest. Short names are recommended. So is patience.',
+    field: 'Name',
+  },
 ];
 
 export const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
