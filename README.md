@@ -4,7 +4,7 @@ A fake, very serious-looking museum where every exhibit is a working form contro
 
 ## Live demo
 
-LIVE_LINK_HERE
+**https://fawadhakimi.github.io/museum-of-terrible-ui/**
 
 ## Features
 

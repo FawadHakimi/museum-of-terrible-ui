@@ -28,10 +28,9 @@ jobs:
       - run: npm run build
         env:
           GITHUB_PAGES: 'true'
-      # GitHub Pages doesn't know our app routes (e.g. /exhibit/...), so a refresh
-      # would show GitHub's 404 page. Serving the app as 404.html fixes that:
-      # the app loads and React Router shows the right page.
-      - run: cp dist/index.html dist/404.html
+      # Give every app route its own copy of index.html (plus a 404.html
+      # fallback) so opening or refreshing any page works on GitHub Pages.
+      - run: node scripts/spa-routes.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
