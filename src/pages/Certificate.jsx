@@ -119,7 +119,7 @@ export default function Certificate() {
       `Frustration Score: ${score} (${rank})`,
       `Time: ${formatTime(elapsed)} | Rage clicks: ${state.rageClicks} | Dodges: ${state.dodges} | Gave up: ${state.giveUps} time${state.giveUps === 1 ? '' : 's'}`,
       ...EXHIBITS.map((e) => `${e.field}: ${formatAnswer(e.id, state.answers[e.id])}`),
-      typeof window !== 'undefined' ? window.location.origin : '',
+      typeof window !== 'undefined' ? window.location.origin + import.meta.env.BASE_URL : '',
     ];
     const ok = await copyText(lines.filter(Boolean).join('\n'));
     setCopied(ok ? 'Copied to clipboard' : 'Copy failed. The clipboard is also terrible.');

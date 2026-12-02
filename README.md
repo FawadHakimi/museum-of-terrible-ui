@@ -37,7 +37,8 @@ LIVE_LINK_HERE
 - Web Audio API + `getUserMedia` for the microphone
 - Plain CSS (no UI component library)
 - localStorage for progress and the Hall of Fame (every access wrapped in try/catch)
-- Deployed on Vercel (`vercel.json` rewrites every route to `index.html` so page refreshes work)
+- Deployed on GitHub Pages by a GitHub Actions workflow (`.github/workflows/deploy.yml`); a `404.html` copy of the app makes page refreshes work
+- Also deployable to Vercel with zero config (`vercel.json` rewrites every route to `index.html`)
 
 ### Project structure
 
@@ -62,6 +63,15 @@ npm run dev
 ```
 
 Then open the address it prints (usually http://localhost:5173). To make a production build, run `npm run build`.
+
+## Deployment (GitHub Pages)
+
+Every push to the `main` branch builds the site and publishes it automatically:
+
+1. In the GitHub repository, open **Settings → Pages** and set **Source** to **GitHub Actions** (one-time setup).
+2. Push to `main`. The **Actions** tab shows the "Deploy to GitHub Pages" run; when it turns green the site is live at `https://<your-username>.github.io/museum-of-terrible-ui/`.
+
+The build sets `GITHUB_PAGES=true`, which makes Vite and React Router use the `/museum-of-terrible-ui/` base path.
 
 Note: browsers only allow microphone access on `https://` pages or on `localhost`. To test the microphone exhibit from a phone, use the deployed HTTPS link.
 

@@ -7,7 +7,8 @@ import './styles/global.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter>
+    {/* basename = the base path from vite.config.js ("/" locally, "/museum-of-terrible-ui/" on GitHub Pages) */}
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <MuseumProvider>
         <App />
       </MuseumProvider>
