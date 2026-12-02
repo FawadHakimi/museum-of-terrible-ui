@@ -1,0 +1,103 @@
+.catapult-display {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  max-width: 420px;
+  margin: 14px auto 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #0b0a09;
+  border: 1px solid var(--line);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.7);
+  font-variant-numeric: tabular-nums;
+}
+.catapult-display.is-full {
+  border-color: var(--good);
+}
+.catapult-display__label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.catapult-display__value {
+  font-family: 'Courier New', ui-monospace, monospace;
+  font-size: clamp(18px, 5vw, 24px);
+  font-weight: 700;
+  color: #9ff0b0;
+  text-shadow: 0 0 8px rgba(127, 207, 141, 0.5);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.catapult-display__count {
+  font-size: 12px;
+  color: var(--muted);
+}
+.catapult-wrap {
+  position: relative;
+  width: 100%;
+  /* keep the whole canvas visible on short screens (canvas is 3:4) */
+  max-width: min(420px, calc(64vh * 0.75));
+  margin: 0 auto;
+}
+.catapult-canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 420 / 560;
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse 70% 40% at 50% 0%, rgba(230, 200, 119, 0.12), transparent 70%),
+    linear-gradient(180deg, #221c17, #16120f);
+  border: 1px solid rgba(200, 160, 74, 0.25);
+  /* stop the page from scrolling while you drag the slingshot on a phone */
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.catapult-canvas:active {
+  cursor: grabbing;
+}
+.catapult-flash {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: catapult-flash 1.3s ease-out both;
+}
+.catapult-flash.is-good {
+  background: rgba(127, 207, 141, 0.9);
+  color: #0e2a14;
+}
+.catapult-flash.is-bad {
+  background: rgba(239, 116, 100, 0.92);
+  color: #2b0d09;
+}
+.catapult-flash.is-info {
+  background: rgba(230, 200, 119, 0.92);
+  color: #2a1f0b;
+}
+@keyframes catapult-flash {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -10px);
+  }
+}
